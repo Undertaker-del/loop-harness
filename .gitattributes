@@ -1,0 +1,13 @@
+# PowerShell 5.1 reads UTF-8 without a BOM as ANSI (mojibake on any non-ASCII
+# content, which this repo has a lot of in Japanese comments/docs). All .ps1
+# and .psm1 files in this repo are saved as UTF-8 with BOM + CRLF; keep them
+# that way on checkout regardless of the contributor's platform/git config.
+*.ps1  text eol=crlf
+*.psm1 text eol=crlf
+
+# Everything else: normalize to LF.
+*.md   text eol=lf
+*.json text eol=lf
+*.toml text eol=lf
+.gitattributes text eol=lf
+.gitignore     text eol=lf

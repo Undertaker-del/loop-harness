@@ -1,0 +1,11 @@
+{
+  "_comment": "loop.json = ループ実行宣言。各 task_dir に置き、loop-dispatch.ps1 が読んで loop-run.ps1 を起動する。queue=状態 / loop.json=宣言 と責務分離。",
+  "prompt": "pytest が全て通るように src/ のバグを修正して",
+  "verify_command": "uv run pytest -q",
+  "max_iterations": 5,
+  "model": "opus",
+  "use_goal": true,
+  "rubric": "rubric.md",
+  "effort": "",
+  "max_run_usd": null
+}

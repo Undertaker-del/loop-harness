@@ -1,0 +1,28 @@
+# gitleaks config for loop-harness.
+# Extends gitleaks' built-in default rule set and adds one allowlist entry
+# for this repo's intentional dummy-token test fixtures.
+#
+# scripts/lib/redact-secrets.tests.ps1 contains token-shaped fixtures used to
+# unit-test the redaction logic in scripts/lib/redact-secrets.ps1 (a fake
+# sk-ant-/sk-/ghp_/github_pat_ value, the AWS-published example key
+# AKIAIOSFODNN7EXAMPLE, a fake AIza.../xoxb- value, a throwaway JWT, a
+# dummy PEM RSA block, and the literal password "hunter2hunter2"). None of
+# these are real credentials; they exist so the redaction unit tests have
+# something to redact. Without this allowlist entry, gitleaks / GitHub push
+# protection will flag every future commit that touches this file.
+#
+# Format verified against the official gitleaks README (2026-07-02):
+# [[allowlists]] (array-of-tables) is the current standard since v8.25.0;
+# `paths` takes Golang regexes; [extend].useDefault inherits the built-in
+# default rules. https://github.com/gitleaks/gitleaks#configuration
+
+title = "loop-harness gitleaks config"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Intentional dummy token fixtures for redact-secrets unit tests"
+paths = [
+  '''scripts/lib/redact-secrets\.tests\.ps1''',
+]
